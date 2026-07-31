@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti 💖</title>
+<style>
+
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ font-family:Arial, sans-serif;
+ background-image: url(fondo.jpg);
+ overflow-x:hidden;
+ overflow-y: auto;
+ text-align:center;
+}
+
+/* PANTALLAS */
+
+.pantalla{
+ display:none;
+ width:100%;
+ min-height:100vh;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ padding:20px;
+ overflow-y:auto;
+ background-size: cover;
+ background-position: center;
+}
+
+
+.activa{
+ display:flex;
+}
+
+/* TEXTOS */
+
+h1{
+ font-size:9vw;
+}
+
+h2{
+ font-size:6vw;
+}
+
+h3{
+ font-size:5vw;
+}
+
+p{
+ font-size:4.5vw;
+ line-height:1.6;
+}
+
+/* BOTONES */
+
+button{
+ border:none;
+ background:#ff4d6d;
+ color:white;
+ padding:14px 25px;
+ border-radius:25px;
+ font-size:18px;
+ margin-top:15px;
+ cursor:pointer;
+}
+
+/* ZONA DE SOBRES */
+
+.sobres{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:8px;
+}
+
+#cartas{
+justify-content:flex-start;
+overflow-y:auto;
+height:100vh;
+padding-top:30px;
+padding-bottom:80px;
+}
+
+/* SOBRES */
+
+.sobre{
+ width:35vw;
+ max-width:140px;
+ min-width:100px;
+ cursor:pointer;
+ transition:.4s;
+}
+
+/* movimiento al tocar */
+
+.sobre:hover{
+ transform:scale(1.08);
+}
+
+/* efecto cuando está abierto */
+
+.sobre.abierto{
+ animation:
+ abrirSobre .8s ease,
+ brilloSobre 1.5s infinite alternate;
+}
+
+/* animación de apertura */
+
+@keyframes abrirSobre{
+0%{
+ transform:scale(1);
+}
+40%{
+ transform:scale(1.25) rotate(5deg);
+}
+70%{
+ transform:scale(.95) rotate(-5deg);
+}
+100%{
+ transform:scale(1);
+}
+}
+
+/* brillo */
+
+@keyframes brilloSobre{
+from{
+ filter:drop-shadow(0 0 5px #fff);
+}
+
+to{
+ filter:drop-shadow(0 0 25px #fb0000);
+}
+}
+
+/* CARTA */
+
+.carta{
+ background:white;
+ width:85%;
+ max-width:450px;
+ padding:30px;
+ border-radius:20px;
+ box-shadow:0 0 25px rgba(0,0,0,.2);
+}
+
+#textoCarta{
+ min-height:120px;
+ font-size:5vw;
+}
+
+/* CORAZONES */
+
+.corazon{
+ position:fixed;
+ top:-10vh;
+ color:#ff3366;
+ font-size:25px;
+ animation:caer linear forwards;
+}
+
+@keyframes caer{
+from{
+ transform:translateY(0);
+}
+
+to{
+ transform:translateY(120vh);
+}
+}
+
+/* SOBRE SECRETO */
+
+.sobre-secreto{
+ width:45vw;
+ max-width:220px;
+}
+
+/* VENTANA CONTRASEÑA */
+
+.modal{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ background:rgba(0,0,0,.6);
+ display:none;
+ justify-content:center;
+ align-items:center;
+}
+
+.modal-contenido{
+ background:white;
+ width:85%;
+ max-width:400px;
+ padding:30px;
+ border-radius:20px;
+}
+
+input{
+ width:80%;
+ padding:12px;
+ border-radius:15px;
+ border:1px solid #ccc;
+ font-size:18px;
+}
+
+/* COMPUTADORA */
+
+@media(min-width:700px){
+
+h1{
+font-size:50px;
+}
+h2{
+font-size:35px;
+}
+p{
+font-size:20px;
+}
+
+#textoCarta{
+font-size:22px;
+}
+}
+/* Fondo bonito */
+#inicio{
+ background:linear-gradient(135deg, #e08acb, #fff5f7);
+}
+
+/* Título */
+#inicio h1{
+ font-size:2.2rem;
+ text-align:center;
+ color:#f9002e;
+ animation:fadeIn 1.5s ease;
+}
+
+/* Texto */
+#inicio p{
+ text-align:center;
+ font-size:1.1rem;
+ color:#444;
+ margin:20px 0;
+ animation:fadeIn 2s ease;
+}
+
+/* Botón (NO rompe tu función) */
+#inicio button{
+ display:block;
+ margin:20px auto;
+ padding:12px 30px;
+ border:none;
+ border-radius:25px;
+ background:#ff4d6d;
+ color:white;
+ font-size:1rem;
+ cursor:pointer;
+ transition:.3s;
+ animation:fadeIn 2.5s ease;
+}
+
+#inicio button:hover{
+ transform:scale(1.1);
+ box-shadow:0 0 15px rgba(255,77,109,0.5);
+}
+
+/* Animación suave */
+@keyframes fadeIn{
+ from{
+  opacity:0;
+  transform:translateY(20px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+</style>
+</head>
+<body>
+
+<!-- MÚSICA -->
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INICIO -->
+<div id="inicio" class="pantalla activa">
+<h1>HOLAAAA BONITAAA!!! 💖</h1>
+<p>Oye... esto lo escribí pensando en tí<br>
+<br>
+🫶💝<br>
+<button onclick="empezar()">
+Abrir
+</button>
+</div>
+
+<!-- SOBRES -->
+<div id="cartas" class="pantalla">
+<h2>
+Elige un sobre 💌 <br>
+para descubrir lo que te quiero decir 👉👈
+</h2>
+<div class="sobres">
+<img 
+id="sobre0"
+src="m.png"
+class="sobre"
+onclick="abrirCarta(0)"
+>
+<img 
+id="sobre1"
+src="e.png"
+class="sobre"
+onclick="abrirCarta(1)"
+>
+<img 
+id="sobre2"
+src="l.png"
+class="sobre"
+onclick="abrirCarta(2)"
+>
+<img 
+id="sobre3"
+src="i.png"
+class="sobre"
+onclick="abrirCarta(3)"
+>
+</div>
+<div id="secreto" style="display:none;">
+<p>
+Espera... Queda un sobre más 💌
+<br>
+¿Quieres descubrirlo?
+</p>
+<button onclick="irSecreto()">
+Abrir sobre
+</button>
+</div>
+</div>
+
+<!-- CARTA ABIERTA -->
+<div id="pantallaCarta" class="pantalla">
+<div class="carta">
+<p id="textoCarta"></p>
+<button onclick="volver()">
+Volver
+</button>
+</div>
+</div>
+
+<!-- SOBRE SECRETO -->
+<div id="secretoPantalla" class="pantalla">
+<img 
+src="cerrado.png"
+class="sobre-secreto"
+>
+<h3>
+Sobre secreto 🔒
+</h3>
+<button onclick="abrirModal()">
+Abrir
+</button>
+<button onclick="volver()">
+Volver
+</button>
+</div>
+
+<!-- MODAL CONTRASEÑA -->
+<div id="modal" class="modal">
+<div class="modal-contenido">
+<h3>
+Ingresa la contraseña 💭
+</h3>
+<input 
+type="password"
+id="pass"
+>
+<br>
+<button onclick="verificar()">
+Confirmar
+</button>
+<button onclick="cerrarModal()">
+Volver
+</button>
+<p id="error"></p>
+</div>
+</div>
+<script>
+
+let abiertos = 0;
+let escribiendo;
+let corazonesActivos = false;
+const textos = [
+
+"Primeramente quiero que sepas que estoy muy agradecido con Dios y con la vida por haber puesto en mi camino a una mujer tan increíble como lo eres tú. 🙌  Estaba en un momento en el que no buscaba nada de esto pero llegaste tú y todo cambió... Una vez más la vida demostrandome que los planes cambian, pero está vez para mejor ❤️‍🩹 Sabes... Confieso que al principio tenía miedo y no porque hubiera algo malo en tí, si no porque no quería volver a ilusionarme y que las cosas no salieran como esperaba, pero poco a poco todo eso está desapareciendo y cada día me dan más ganas de seguir conociendote y enamorándome más de tí 💘",
+
+"Gracias por ser así como eres conmigo, tan atenta, tan amable, tan comprensiva, tan detallista y muchos buenos adjetivos más... Cada detalle que has tenido conmigo me ha gustado muchisimooo, me han hecho sentir muy querido y muy feliz, para mí todo eso tiene un valor inimaginable. Nunca dejes de ser esa mujer tan auténtica, porque asi me gustas cada día más. 😻",
+
+"Deseo de corazón que esto que estamos construyendo se vuelva cada día más fuerte e indestructible. Quiero que vivamos miles de aventuras y que juntos superemos cada reto que nos ponga la vida. Como te dije la vez pasada... Quiero que contigo todo vaya bien y logremos que todo esto funcione. 💓",
+
+"Quizá no sé expresarlo muy bien, pero lo que estoy sintiendo por tí es real y bonito, quiero verte siempre feliz, cuidar de tí y estar a tu lado en cada momento de tu vida. Me gustaría ser el refugio en dónde te sientas querida, valorada, segura y en paz. Me encanta cada conversación que tenemos, me encanta verte, me encanta cada te quiero que nos decimos, me encanta cada beso y abrazo que nos damos que hacen sentir en paz, todo eso hace que no quiera separarme de tí nuncaaaa. ME ENCANTAS TÚ MI BONITA. 🫶 Sigamos viviendo mil aventuras juntos, creemos una historia sin fin, nuevamente gracias por todo... TQTQTQTQTQ MUCHOOOO PRINCESITA 💘❤️‍🩹"
+
+];
+const imagenesAbiertas = [
+ "abierto1.png",
+ "abierto2.png",
+ "abierto3.png",
+ "abierto4.png"
+];
+
+function cambiar(p){
+
+document.querySelectorAll(".pantalla")
+.forEach(e=>e.classList.remove("activa"));
+
+document.getElementById(p)
+.classList.add("activa");
+
+}
+
+function empezar(){
+
+let musica = document.getElementById("musica");
+musica.play();
+cambiar("cartas");
+
+}
+
+function abrirCarta(i){
+cambiar("pantallaCarta");
+let fondos = [
+ "fondocarta1.jpeg",
+ "fondocarta4.jpeg",
+ "fondocarta3.jpeg",
+ "fondocarta2.jpeg",
+];
+
+document.getElementById("pantallaCarta").style.backgroundImage =
+"url('" + fondos[i] + "')";
+
+// escribir mensaje
+
+escribirTexto(textos[i]);
+
+// cambiar imagen
+
+let sobre = document.getElementById("sobre"+i);
+
+sobre.src=imagenesAbiertas[i] || "abierto4.png";
+
+// agregar animación
+
+sobre.classList.add("abierto");
+
+// contar sobres
+
+if(!window["abierto"+i]){
+window["abierto"+i]=true;
+abiertos++;
+}
+// corazones desde el primer sobre
+if(!corazonesActivos){
+corazonesActivos=true;
+setInterval(crearCorazon,300);
+}
+
+// mostrar sobre secreto
+
+if(abiertos===4){
+document.getElementById("secreto")
+.style.display="block";
+}
+}
+
+function volver(){
+cambiar("cartas");
+}
+function escribirTexto(texto){
+let elemento=document.getElementById("textoCarta");
+elemento.innerHTML="";
+let i=0;
+clearInterval(escribiendo);
+escribiendo=setInterval(()=>{
+elemento.innerHTML += texto[i];
+i++;
+if(i>=texto.length){
+clearInterval(escribiendo);
+}
+},50);
+}
+
+// CORAZONES
+
+function crearCorazon(){
+let corazon=document.createElement("div");
+corazon.className="corazon";
+corazon.innerHTML="❤️";
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.animationDuration=
+(3+Math.random()*4)+"s";
+document.body.appendChild(corazon);
+setTimeout(()=>{
+corazon.remove();
+},7000);
+}
+
+// SOBRE SECRETO
+
+function irSecreto(){
+cambiar("secretoPantalla");
+}
+
+function abrirModal(){
+document.getElementById("modal")
+.style.display="flex";
+}
+
+function cerrarModal(){
+document.getElementById("modal")
+.style.display="none";
+}
+
+function verificar(){
+let clave =
+document.getElementById("pass").value;
+
+if(clave==="amor"){
+document.getElementById("error")
+.innerHTML=
+"contraseña incorrecta 👀";
+}
+
+else{
+document.getElementById("error")
+.innerHTML=
+"Contraseña incorrecta 👀";
+}
+}
+</script>
+</body>
+</html>
